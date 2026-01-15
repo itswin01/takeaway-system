@@ -1,0 +1,39 @@
+/* Global */
+body {
+    background-color: #0e1117;
+    color: #e6e6e6;
+}
+
+/* Header */
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2ecc71;
+    margin-bottom: 0;
+}
+
+.dashboard-subtitle {
+    font-size: 14px;
+    color: #b5b5b5;
+    margin-top: -5px;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: #161b22;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.kpi-label {
+    font-size: 14px;
+    color: #9f9f9f;
+}
+
+.kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f5c77a;
+}
