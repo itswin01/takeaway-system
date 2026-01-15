@@ -38,3 +38,9 @@ def get_dummy_trend(view):
         return [1200, 1800, 1600, 2200, 2100, 2500, 3000]
     else:
         return [5000, 7000, 6500, 9000, 11000, 13000, 15000]
+
+def get_all_orders(token):
+    return requests.get(
+        f"{BASE_URL}/orders/all",
+        headers=get_headers(token)
+    ).json()
