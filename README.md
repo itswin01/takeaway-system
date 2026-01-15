@@ -1,24 +1,24 @@
-# 🍔 Takeaway Order Management System
+# Takeaway Order Management System
 
 A full-stack backend system built using **FastAPI** and **SQLAlchemy** for managing a takeaway restaurant.
 
-## 🚀 Features
+## Features
 
-### 🔐 Authentication & Authorization
+### Authentication & Authorization
 - JWT-based login
 - Role-based access (Admin / Customer)
 
-### 🍔 Menu Management
+### Menu Management
 - Admin can add and delete menu items
 - Customers can view available menu
 
-### 📦 Order Management
+### Order Management
 - Customers can place orders
 - Customers can view their own orders
 - Admin can view all orders
 - Admin can update order status
 
-## 🛠️ Tech Stack
+## Tech Stack
 - Python
 - FastAPI
 - SQLAlchemy
@@ -26,28 +26,28 @@ A full-stack backend system built using **FastAPI** and **SQLAlchemy** for manag
 - JWT (python-jose)
 - Pydantic
 
-## 📂 Project Structure
-# 🍔 Takeaway Order Management System
+## Project Structure
+# Takeaway Order Management System
 
 A full-stack backend system built using **FastAPI** and **SQLAlchemy** for managing a takeaway restaurant.
 
-## 🚀 Features
+## Features
 
-### 🔐 Authentication & Authorization
+### Authentication & Authorization
 - JWT-based login
 - Role-based access (Admin / Customer)
 
-### 🍔 Menu Management
+### Menu Management
 - Admin can add and delete menu items
 - Customers can view available menu
 
-### 📦 Order Management
+### Order Management
 - Customers can place orders
 - Customers can view their own orders
 - Admin can view all orders
 - Admin can update order status
 
-## 🛠️ Tech Stack
+## Tech Stack
 - Python
 - FastAPI
 - SQLAlchemy
@@ -55,7 +55,7 @@ A full-stack backend system built using **FastAPI** and **SQLAlchemy** for manag
 - JWT (python-jose)
 - Pydantic
 
-## 📂 Project Structure
+## Project Structure
 backend/
 ├── models/
 ├── routers/
@@ -63,7 +63,7 @@ backend/
 ├── utils/
 └── main.py
 
-## ▶️ How to Run Locally
+## How to Run Locally
 
 ```bash
 python -m venv venv
