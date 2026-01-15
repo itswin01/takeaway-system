@@ -8,6 +8,9 @@ from models.order import Order
 from models.menu import MenuItem
 from models.user import User
 from schemas.order import OrderCreate, OrderResponse
+from models.order_item import OrderItem
+from collections import Counter
+
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
 
@@ -23,12 +26,18 @@ def place_order(
     if not order.menu_item_ids:
         raise HTTPException(status_code=400, detail="No items selected")
 
-    items = db.query(MenuItem).filter(MenuItem.id.in_(order.menu_item_ids)).all()
+    # count quantities
+    counts = Counter(order.menu_item_ids)
+    unique_ids = list(counts.keys())
 
-    if len(items) != len(order.menu_item_ids):
+    # fetch menu items
+    items = db.query(MenuItem).filter(MenuItem.id.in_(unique_ids)).all()
+
+    if len(items) != len(unique_ids):
         raise HTTPException(status_code=400, detail="Invalid menu item")
 
-    total = sum(item.price for item in items)
+    # calculate total
+    total = sum(item.price * counts[item.id] for item in items)
 
     new_order = Order(
         user_id=current_user.id,
@@ -39,6 +48,17 @@ def place_order(
     db.commit()
     db.refresh(new_order)
 
+    # store order items with quantity
+    for item in items:
+        db.add(
+            OrderItem(
+                order_id=new_order.id,
+                menu_item_id=item.id,
+                quantity=counts[item.id]
+            )
+        )
+
+    db.commit()
     return new_order
 
 

@@ -18,5 +18,8 @@ venv/
 .DS_Store
 Thumbs.db
 
+# Ignore credential / notes file
+notes_hotel.txt
 
-*.txt
+# Allow requirements file explicitly
+!requirements.txt

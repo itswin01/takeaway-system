@@ -4,6 +4,10 @@ from models.user import User
 from routers.auth import router as auth_router
 from routers.menu import router as menu_router
 from routers.order import router as order_router
+from routers.reports import router as reports_router
+from models.order_item import OrderItem
+
+
 
 
 
@@ -15,6 +19,8 @@ Base.metadata.create_all(bind=engine)
 app.include_router(auth_router)
 app.include_router(menu_router)
 app.include_router(order_router)
+app.include_router(reports_router)
+
 
 
 
